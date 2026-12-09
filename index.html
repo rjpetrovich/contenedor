@@ -4,7 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Horizonte 2027, edición 6.0: descubre qué estudiar, qué competencias desarrollar y qué oportunidades laborales explorar en gobernanza de datos e IA.">
 <meta name="theme-color" content="#091e2a"><meta name="color-scheme" content="light">
-<title>Horizonte 2027 · Carmen — Tu próximo paso con IA</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>Horizonte 2027 · Carmen — Formación en IA y mapa de oportunidades</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--ink:#18313b;--muted:#617981;--paper:#f5f8f6;--surface:#fff;--line:#deebe7;--navy:#081f2e;--nav2:#103748;--mint:#d8f56e;--green:#006f66;--aqua:#20c6b7;--focus:#d7ad32}
@@ -21,11 +22,13 @@ section{padding:72px 0;scroll-margin-top:70px}section.alt{background:#edf4f0}sec
 .switch{display:flex;gap:8px;flex-wrap:wrap}.toggle{border:1px solid #cfddd7;border-radius:40px;padding:8px 14px;font-size:12px;font-weight:800;background:white;color:#315d5b}.toggle[aria-pressed=true]{background:#0b756c;color:white;border-color:#0b756c}
 .course-list{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.course{background:#fff;border:1px solid #dce8e3;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:222px}.course[hidden],.job[hidden]{display:none!important}.course .kicker{color:#00786c;text-transform:uppercase;letter-spacing:.09em;font-size:10px;font-weight:800}.course h3{font-size:18px;line-height:1.2;letter-spacing:-.035em}.course p{font-size:12px;color:#587178;line-height:1.6;flex:1}.course .details{font-size:11px;color:#698188}.course a{font-size:12px;font-weight:800;text-decoration:none;color:#06796d}.course a:hover,.job a:hover{text-decoration:underline}.empty{padding:18px;color:#526e70}
 .dark-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.dark-panel{background:#113443;border:1px solid #345866;border-radius:18px;padding:25px}.dark-panel h3{font-size:21px;letter-spacing:-.04em;margin:8px 0 0}.dark-panel .sub{color:#abc6cf;font-size:12px;line-height:1.6;margin-top:9px}.dark .label{background:#22595c;color:#d9f56f}.bar{margin-top:19px}.bar-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:#d1e4e6;font-size:12px;margin-bottom:7px}.bar-title b{font:700 22px 'Space Grotesk';color:#fff;letter-spacing:-.045em}.trackbar{background:#214958;border-radius:8px;height:17px;overflow:hidden}.fill{background:linear-gradient(90deg,#17ab9d,#d7f56c);height:100%;width:0;transition:width .8s ease-out;border-radius:8px}.dark-source{font-size:11px;line-height:1.5;color:#b9d1d6;margin-top:20px}.dark-source a{color:var(--mint)}.hungary-number{font:700 80px/1 'Space Grotesk';color:var(--mint);letter-spacing:-.09em;margin:17px 0 3px}.dark .button{margin-top:17px}.fact{font-size:12px;border-left:3px solid #d8f56e;padding-left:11px;color:#b9d1d6;line-height:1.6;margin-top:16px}
-.jobs-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:20px 0}.jobs-head h3{font-size:21px;letter-spacing:-.038em}.job-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.job{background:white;border:1px solid #dce8e2;border-radius:15px;padding:18px;min-height:206px;display:flex;flex-direction:column}.job .city{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#007d6c;font-weight:800}.job h3{font-size:16px;line-height:1.24;margin:12px 0 7px;letter-spacing:-.025em}.job p{font-size:12px;color:#617981;flex:1}.job .relevance{font-size:10px;font-weight:700;color:#2a7569;padding:5px 9px;background:#edf6f1;border-radius:20px;align-self:start;margin-top:9px}.job a{font-size:12px;color:#08776c;font-weight:800;text-decoration:none;margin-top:11px}.job-search{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}.job-search a{background:#e8f4ec;border:1px solid #b8dbce;padding:16px;border-radius:12px;text-decoration:none;color:#086c60;font-size:13px;font-weight:800;display:flex;justify-content:space-between}.job-search a:hover{background:#d6f1e4}
+.jobs-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:20px 0}.jobs-head h3{font-size:21px;letter-spacing:-.038em}.job-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.job{background:white;border:1px solid #dce8e2;border-radius:15px;padding:18px;min-height:206px;display:flex;flex-direction:column}.job .city{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#007d6c;font-weight:800}.job h3{font-size:16px;line-height:1.24;margin:12px 0 7px;letter-spacing:-.025em}.job p{font-size:12px;color:#617981;flex:1}.job .relevance{font-size:10px;font-weight:700;color:#2a7569;padding:5px 9px;background:#edf6f1;border-radius:20px;align-self:start;margin-top:9px}.job a{font-size:12px;color:#08776c;font-weight:800;text-decoration:none;margin-top:11px}.job-search{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+.europe-block{margin:0 0 23px}.europe-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.europe-head h3{font-size:23px;letter-spacing:-.04em;margin-top:7px}.europe-head p{font-size:12px;color:#b8cbd1;max-width:510px}.europe-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.75fr);gap:13px}.map-wrap{background:#e8f1ee;border:1px solid #406070;border-radius:17px;overflow:hidden;position:relative;min-height:370px}.europe-map{height:370px;width:100%;background:#c9e2dc}.map-fallback{color:#264c56;padding:34px;text-align:center;position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.europe-map.leaflet-container+.map-fallback{display:none}.city-snapshot{display:flex;flex-direction:column;gap:9px}.map-city{color:#edf7f6;text-align:left;background:#113443;border:1px solid #3b616a;border-radius:13px;padding:15px 17px;flex:1;display:grid;grid-template-columns:1fr auto;align-content:center;gap:4px 10px}.map-city:hover{border-color:#b4ed88}.map-city strong{font:700 16px 'Space Grotesk'}.map-city .count{font:700 32px/1 'Space Grotesk';color:var(--mint)}.map-city .caption{color:#bbd0d5;font-size:11px;grid-column:1/-1}.map-note{font-size:11px;color:#b5cdd1;margin:13px 0 0;line-height:1.55}.map-bubble{border:0!important;background:transparent!important;box-shadow:none!important;text-align:center}.map-bubble .bubble-number{display:grid;place-items:center;width:45px;height:45px;border:3px solid #fff;background:#095e5c;color:#fff;border-radius:50%;font:700 19px 'Space Grotesk';box-shadow:0 5px 16px #163c4a60;margin:auto}.map-bubble .bubble-city{white-space:nowrap;display:inline-block;background:#fff;color:#103d42;border-radius:6px;box-shadow:0 4px 12px #163c4a33;padding:3px 7px;font:700 11px 'DM Sans';margin-top:4px;transform:translateX(-22px)}.map-bubble .bubble-number.zero{background:#859f9d;color:#fff}.leaflet-popup-content{font:13px 'DM Sans',system-ui,sans-serif;line-height:1.5}.leaflet-container a.leaflet-popup-close-button{color:#123d3b}
+@media(max-width:850px){.europe-layout{grid-template-columns:1fr}.city-snapshot{display:grid;grid-template-columns:repeat(3,1fr)}.map-city{min-height:110px}}.job-search a{background:#e8f4ec;border:1px solid #b8dbce;padding:16px;border-radius:12px;text-decoration:none;color:#086c60;font-size:13px;font-weight:800;display:flex;justify-content:space-between}.job-search a:hover{background:#d6f1e4}
 .action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.action-card{background:white;border:1px solid #dce8e2;border-radius:16px;padding:25px}.action-card h3{font-size:22px;letter-spacing:-.04em;margin-bottom:14px}.step{display:flex;gap:12px;margin:17px 0;align-items:start}.step b{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;background:#e4f6e8;color:#006f65;border-radius:9px}.step p{font-size:13px;color:#5d767a}.step strong{color:#17383b}.info{background:#edf6e6;color:#38513e;border-radius:10px;padding:14px;font-size:12px;line-height:1.6}.action-card .button{margin-top:15px}
 footer{background:#071722;color:#a6c1cb;padding:36px 0}.foot-inner{display:flex;gap:22px;align-items:start;justify-content:space-between}footer p{font-size:11px;line-height:1.7;max-width:780px}footer b{color:#fff}footer a{color:#d8f56e}footer .links{display:flex;flex-direction:column;gap:7px;font-size:11px;flex-shrink:0}
 @media(max-width:1020px){.hero-inner{grid-template-columns:1fr}.orbit{display:none}.track-grid,.course-list,.job-grid{grid-template-columns:repeat(2,1fr)}.dark-grid{grid-template-columns:1fr}.selection{grid-template-columns:1fr}.select-col{border-left:none;border-top:1px solid #e0ece7;padding:20px 0 0}}
-@media(max-width:650px){.nav-inner{padding:13px 17px}.nav-items{gap:10px}.nav-items a{font-size:11px}.edition{display:none}.hero-inner{padding:48px 20px 52px}.hero p{font-size:15px}.shell{padding:0 18px}.micro-inner{grid-template-columns:repeat(2,1fr);gap:18px;padding:19px 18px}.micro{border:none;padding:0}.micro b{font-size:26px}section{padding:52px 0}.sec-head{align-items:start;flex-direction:column;gap:12px}.track-grid,.course-list,.job-grid,.action-grid,.job-search{grid-template-columns:1fr}.track{min-height:170px}.course,.job{min-height:165px}.selection,.dark-panel,.action-card{padding:19px}.jobs-head{align-items:start;flex-direction:column}.foot-inner{flex-direction:column}}
+@media(max-width:650px){.city-snapshot{grid-template-columns:1fr}.europe-map,.map-wrap{min-height:310px;height:310px}.map-city{min-height:80px}.nav-inner{padding:13px 17px}.nav-items{gap:10px}.nav-items a{font-size:11px}.edition{display:none}.hero-inner{padding:48px 20px 52px}.hero p{font-size:15px}.shell{padding:0 18px}.micro-inner{grid-template-columns:repeat(2,1fr);gap:18px;padding:19px 18px}.micro{border:none;padding:0}.micro b{font-size:26px}section{padding:52px 0}.sec-head{align-items:start;flex-direction:column;gap:12px}.track-grid,.course-list,.job-grid,.action-grid,.job-search{grid-template-columns:1fr}.track{min-height:170px}.course,.job{min-height:165px}.selection,.dark-panel,.action-card{padding:19px}.jobs-head{align-items:start;flex-direction:column}.foot-inner{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{scroll-behavior:auto!important;transition:none!important}}
 @media print{nav,.hero-actions,.switch,.job-search,.button{display:none!important}.hero,.dark{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:25px 0}.course-list,.job-grid,.track-grid{grid-template-columns:repeat(2,1fr)}.job,.course,.track{break-inside:avoid}}
 </style>
@@ -40,7 +43,7 @@ footer{background:#071722;color:#a6c1cb;padding:36px 0}.foot-inner{display:flex;
 <div class="orbit" aria-hidden="true"><div><strong>AI</strong><span>DATA &amp; GOVERNANCE</span></div></div></div></header>
 <div class="microstats"><div class="micro-inner">
 <div class="micro"><b>4</b><span>caminos profesionales</span></div>
-<div class="micro"><b>8</b><span>cursos y recursos recomendados</span></div>
+<div class="micro"><b>11</b><span>cursos, certificaciones y recursos</span></div>
 <div class="micro"><b>3</b><span>ciudades para explorar</span></div>
 <div class="micro"><b>8</b><span>ejemplos de anuncios de empleo de la investigación</span></div>
 </div></div>
@@ -59,13 +62,24 @@ footer{background:#071722;color:#a6c1cb;padding:36px 0}.foot-inner{display:flex;
 </div>
 </div></section>
 <section id="formacion" class="alt"><div class="shell">
-<div class="sec-head"><div><div class="eyebrow">02 / FORMACIÓN CON PROPÓSITO</div><h2>Qué estudiar<br>para avanzar.</h2></div><p>Primero las opciones vinculadas con la especialidad seleccionada. También puedes explorar las ocho referencias sin perder el contexto.</p></div>
-<div class="switch" aria-label="Mostrar opciones de formación"><button class="toggle" data-course-mode="recommended" aria-pressed="true">Para mi especialidad</button><button class="toggle" data-course-mode="all" aria-pressed="false">Ver los 8 recursos</button></div>
+<div class="sec-head"><div><div class="eyebrow">02 / FORMACIÓN CON PROPÓSITO</div><h2>Qué estudiar<br>para avanzar.</h2></div><p>Primero las opciones vinculadas con la especialidad seleccionada. También puedes explorar todas las opciones sin perder el contexto.</p></div>
+<div class="switch" aria-label="Mostrar opciones de formación"><button class="toggle" data-course-mode="recommended" aria-pressed="true">Para mi especialidad</button><button class="toggle" data-course-mode="all" aria-pressed="false">Ver los 11 recursos</button></div>
 <div class="course-list" id="course-list" aria-live="polite"></div>
 <p class="hint" style="margin-top:18px">Los cursos no garantizan empleo. Disponibilidad, duración, idioma, precio y requisitos de certificación deben confirmarse en el sitio oficial. Un recurso normativo no equivale a una certificación.</p>
 </div></section>
 <section id="mercado" class="dark"><div class="shell">
 <div class="sec-head"><div><div class="eyebrow">03 / EL CONTEXTO DEL MERCADO</div><h2>Las cifras,<br>bien explicadas.</h2></div><p>Datos de distintas fuentes consultadas en diciembre de 2026. Útiles para explorar tendencias, <strong>no</strong> para contar vacantes activas de tu especialidad ni comparar ciudades directamente.</p></div>
+<div class="europe-block">
+<div class="europe-head"><div><div class="eyebrow">MAPA EUROPEO · TRES CIUDADES</div><h3>¿Dónde encontramos puestos relacionados?</h3></div><p>Haz clic en los puntos para filtrar los anuncios por ciudad. Los puntos corresponden a <strong>ejemplos de nuestra muestra</strong>, no a la totalidad de vacantes del mercado.</p></div>
+<div class="europe-layout">
+<div class="map-wrap"><div id="europe-map" class="europe-map" role="application" aria-label="Mapa interactivo con Madrid, Barcelona y Budapest"></div><div class="map-fallback">Mapa no disponible. Puedes explorar las ciudades en el panel de la derecha.</div></div>
+<div class="city-snapshot">
+<button class="map-city" data-map-city="madrid"><strong>Madrid</strong><span class="count" id="madrid-related">1</span><span class="caption">Relacionados con tu especialidad · <b>2</b> anuncios en la muestra completa</span></button>
+<button class="map-city" data-map-city="barcelona"><strong>Barcelona</strong><span class="count" id="barcelona-related">3</span><span class="caption">Relacionados con tu especialidad · <b>4</b> anuncios en la muestra completa</span></button>
+<button class="map-city" data-map-city="budapest"><strong>Budapest</strong><span class="count" id="budapest-related">1</span><span class="caption">Relacionados con tu especialidad · <b>3</b> anuncios en la muestra completa</span></button>
+</div></div>
+<p class="map-note">Fecha de los ejemplos: 9 de diciembre de 2026. Un anuncio de Keyrus menciona Madrid y Barcelona y se contabiliza en ambas ciudades; por eso la suma por ciudad supera los 8 anuncios únicos. Al seleccionar otra especialidad cambian los números destacados. El mapa utiliza Leaflet y © OpenStreetMap.</p>
+</div>
 <div class="dark-grid">
 <div class="dark-panel">
 <div class="eyebrow">ESPAÑA · MUESTRA GAIA-X 2026</div><h3>Ofertas de economía del dato por ubicación</h3><p class="sub">Total analizado: 2.531 anuncios de funciones diversas relacionadas con datos. No todos son AI Governance o MDM.</p>
@@ -106,10 +120,14 @@ footer{background:#071722;color:#a6c1cb;padding:36px 0}.foot-inner{display:flex;
 </div></div></section>
 </main>
 <footer><div class="shell foot-inner"><p><b>HORIZONTE 2027 · VERSIÓN 6.0</b><br>Edición pública de orientación profesional, 9 de diciembre de 2026. Se utilizan cifras históricas de fuentes externas, con universos diferentes. Ningún número de la página acredita vacantes activas hoy. No contiene información interna de empresas ni recoge datos enviados por visitantes. Las afinidades son recomendaciones orientativas, no diagnósticos.</p><div class="links"><a target="_blank" rel="noopener noreferrer" href="https://gaiax-spain.com/wp-content/uploads/2026/11/Estudio_necesidades_capacitacion_economia_dato_2026_GAIX-ESP-2026-004.pdf">Estudio Gaia-X ↗</a><a target="_blank" rel="noopener noreferrer" href="https://hu.linkedin.com/jobs/data-governance-manager-jobs">Búsqueda LinkedIn ↗</a><a href="#inicio">Volver arriba ↑</a></div></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 "use strict";
 var courses=[
+{id:"cdmp",name:"DAMA International · CDMP",type:"Certificación en Data Management",level:"Certificación · Examen de pago",why:"Acreditar fundamentos y experiencia en gestión profesional de datos basados en DAMA-DMBOK.",url:"https://dama.org/certification/about-cdmp-certification/"},
+{id:"dcam",name:"EDM Council · DCAM",type:"Gobernanza y madurez del dato",level:"Formación y certificación · Consultar precio",why:"Evaluar y desarrollar capacidades de gobierno, control y gestión de datos mediante el marco DCAM.",url:"https://edmcouncil.org/training/"},
+{id:"aitransform",name:"Microsoft · AI Transformation Leader (AB-731)",type:"Transformación empresarial con IA",level:"Certificación Microsoft · Examen de pago",why:"Dirigir la transformación de IA empresarial y la adopción de tecnologías sin requerir programación avanzada.",url:"https://learn.microsoft.com/es-es/credentials/certifications/ai-transformation-leader/"},
 {id:"elements",name:"Elements of AI",type:"Fundamentos",level:"Inicial · Gratuito",why:"Comprender capacidades, limitaciones y conceptos básicos de IA.",url:"https://www.elementsofai.com/"},
 {id:"aigp",name:"IAPP · AIGP",type:"Gobernanza",level:"Profesional · De pago",why:"Enfocar riesgos, políticas y gobernanza del ciclo de vida de IA.",url:"https://iapp.org/train/aigp-training"},
 {id:"automate",name:"Microsoft Power Automate",type:"Automatización",level:"Microsoft Learn · Contenido gratuito",why:"Diseñar flujos de aprobación, seguimiento y controles.",url:"https://learn.microsoft.com/en-us/power-automate/"},
@@ -131,9 +149,9 @@ var jobs=[
 ];
 var tracks={
 governance:{title:"AI Governance & Responsible AI",fit:"Afinidad alta",summary:"Aprovecha experiencia en procesos, coordinación y gobernanza para liderar el uso responsable de IA.",skills:["Gestión de riesgos","Políticas de IA","Supervisión","Control"],courses:["aigp","iso","aiact"],jobs:["vodai","keyrus","dow","amaris"],nextTitle:"Siguiente paso para AI Governance",next:"Compara el programa AIGP con los requisitos de Responsible AI Lead y AI Governance Manager. Empieza por el marco europeo si quieres una base gratuita.",nextCourse:"aigp"},
-mdm:{title:"MDM & Data Governance",fit:"Evolución directa",summary:"Evoluciona desde la gobernanza y calidad de datos maestros hacia la mejora y transformación de procesos de datos.",skills:["Calidad de datos","MDM","Trazabilidad","Controles"],courses:["sap","automate","elements"],jobs:["vodrisk","morgan","sapiens","sequra"],nextTitle:"Siguiente paso para MDM & Data Governance",next:"Identifica qué tecnología utiliza tu empresa y valora SAP Learning si encaja; prepara un caso demostrativo de calidad de datos con métricas.",nextCourse:"sap"},
+mdm:{title:"MDM & Data Governance",fit:"Evolución directa",summary:"Evoluciona desde la gobernanza y calidad de datos maestros hacia la mejora y transformación de procesos de datos.",skills:["Calidad de datos","MDM","Trazabilidad","Controles"],courses:["cdmp","dcam","sap","automate"],jobs:["vodrisk","morgan","sapiens","sequra"],nextTitle:"Siguiente paso para MDM & Data Governance",next:"Compara DAMA CDMP y EDM Council DCAM según tu experiencia; añade formación SAP solo si utilizas esa plataforma. Prepara un caso demostrativo de calidad de datos con métricas.",nextCourse:"cdmp"},
 automation:{title:"Automatización con IA",fit:"Aplicación práctica",summary:"Traducir experiencia en operaciones y procesos a automatizaciones medibles con herramientas empresariales.",skills:["Workflows","Power Platform","Validación","Métricas"],courses:["automate","builder","elements"],jobs:["sapiens","sequra","vodrisk"],nextTitle:"Siguiente paso para automatización",next:"Explora Microsoft Power Automate y prototipa una validación de datos ficticios. Documenta el tiempo total de revisión y las excepciones.",nextCourse:"automate"},
-adoption:{title:"AI Adoption & Change",fit:"Liderazgo y cambio",summary:"Coordinar la adopción de IA, capacitar equipos y asegurar procesos de cambio responsables.",skills:["Gestión del cambio","Capacitación","Gobernanza","Equipos"],courses:["elements","aigp","aiact"],jobs:["vodai","keyrus","dow"],nextTitle:"Siguiente paso para adopción de IA",next:"Consolida fundamentos de IA y crea una propuesta breve para introducir herramientas aprobadas, con criterios de éxito, formación y supervisión.",nextCourse:"elements"}
+adoption:{title:"AI Adoption & Change",fit:"Liderazgo y cambio",summary:"Coordinar la adopción de IA, capacitar equipos y asegurar procesos de cambio responsables.",skills:["Gestión del cambio","Capacitación","Gobernanza","Equipos"],courses:["aitransform","elements","aigp"],jobs:["vodai","keyrus","dow"],nextTitle:"Siguiente paso para adopción de IA",next:"Explora Microsoft AI Transformation Leader (AB-731) y prepara un plan breve de adopción de IA con criterios de éxito, formación y supervisión.",nextCourse:"aitransform"}
 };
 var currentTrack="governance",mode="recommended",city="all";
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -170,8 +188,32 @@ function renderNext(){var t=tracks[currentTrack];document.getElementById("next-t
 var n=document.getElementById("next-body");n.replaceChildren();var row=el("div","step"),b=el("b",null,"→"),p=el("p",null,t.next);row.append(b,p);n.append(row);
 var c=courses.find(function(x){return x.id===t.nextCourse;});var a=document.getElementById("next-link");a.href=c.url;a.textContent="Abrir "+c.name+" ↗";
 }
-function renderAll(){renderFocus();renderCourses();renderJobs();renderNext();}
-document.querySelectorAll("[data-track]").forEach(function(b){b.addEventListener("click",function(){currentTrack=b.dataset.track;renderAll();});});
+var cityGeo={
+madrid:{name:"Madrid",lat:40.4168,lng:-3.7038},
+barcelona:{name:"Barcelona",lat:41.3874,lng:2.1686},
+budapest:{name:"Budapest",lat:47.4979,lng:19.0402}
+};
+var leafletMap=null,cityMarkers={};
+function relatedCount(key){return jobs.filter(function(j){return tracks[currentTrack].jobs.includes(j.id)&&j.city.includes(key);}).length;}
+function setCity(key){city=key;renderJobs();document.getElementById("empleos").scrollIntoView({behavior:"smooth",block:"start"});}
+function makeIcon(key,count){return L.divIcon({className:"map-bubble",html:'<span class="bubble-number'+(count===0?' zero':'')+'">'+count+'</span><span class="bubble-city">'+cityGeo[key].name+'</span>',iconSize:[95,75],iconAnchor:[47,35]});}
+function updateMap(){
+Object.keys(cityGeo).forEach(function(key){var count=relatedCount(key);document.getElementById(key+"-related").textContent=String(count);
+if(cityMarkers[key]&&window.L){cityMarkers[key].setIcon(makeIcon(key,count));cityMarkers[key].bindPopup('<strong>'+cityGeo[key].name+'</strong><br>'+count+' ejemplos relacionados con la especialidad seleccionada. No es el total de vacantes activas.');}});
+}
+function initMap(){
+if(!window.L)return;
+var target=document.getElementById("europe-map");if(!target)return;
+try{
+leafletMap=L.map(target,{scrollWheelZoom:false,zoomControl:true,worldCopyJump:false,attributionControl:true}).setView([45.5,8],4);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(leafletMap);
+Object.keys(cityGeo).forEach(function(key){var c=cityGeo[key],n=relatedCount(key);cityMarkers[key]=L.marker([c.lat,c.lng],{icon:makeIcon(key,n),title:c.name+" · "+n+" ejemplos relacionados"}).addTo(leafletMap);cityMarkers[key].on("click",function(){city=key;renderJobs();});cityMarkers[key].bindPopup("<strong>"+c.name+"</strong><br>"+n+" ejemplos relacionados con tu especialidad.<br>La lista de anuncios se ha filtrado por esta ciudad.");});
+setTimeout(function(){leafletMap.invalidateSize();},100);
+}catch(e){target.textContent="Mapa temporalmente no disponible. Utiliza los botones de ciudad.";}
+}
+function renderAll(){renderFocus();renderCourses();renderJobs();renderNext();updateMap();}
+document.querySelectorAll("[data-track]").forEach(function(b){b.addEventListener("click",function(){currentTrack=b.dataset.track;city="all";renderAll();});});
+document.querySelectorAll("[data-map-city]").forEach(function(b){b.addEventListener("click",function(){setCity(b.dataset.mapCity);});});
 document.querySelectorAll("[data-course-mode]").forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.courseMode;renderCourses();});});
 document.querySelectorAll("[data-city]").forEach(function(b){b.addEventListener("click",function(){city=b.dataset.city;renderJobs();});});
 var fills=document.querySelectorAll(".fill");
@@ -180,6 +222,7 @@ var ob=new IntersectionObserver(function(entries){entries.forEach(function(entry
 }else{fills.forEach(function(f){f.style.width=f.dataset.percent+"%";});}
 if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){fills.forEach(function(f){f.style.width=f.dataset.percent+"%";});}
 renderAll();
+initMap();
 })();
 </script>
 </body>
